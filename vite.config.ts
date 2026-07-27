@@ -18,8 +18,12 @@ export default defineConfig({
     }),
     viteReact(),
     // Builds a self-contained Node server at .output/server/index.mjs (`npm start`).
-    // Swap `preset` to target another host, e.g. "cloudflare_module" or "vercel".
-    nitro({ preset: process.env.NITRO_PRESET || "node_server" }),
+    // On Vercel (which sets VERCEL=1 during the build) emit .vercel/output instead,
+    // otherwise a deploy silently ships a standalone Node server that never serves.
+    // NITRO_PRESET still wins, for other hosts e.g. "cloudflare_module".
+    nitro({
+      preset: process.env.NITRO_PRESET || (process.env.VERCEL ? "vercel" : "node_server"),
+    }),
   ],
   resolve: {
     // React and TanStack must resolve to a single copy or hooks/context break under SSR.
