@@ -16,6 +16,10 @@ dist-ssr
 .nitro
 *.local
 
+# Vercel — build output (NITRO_PRESET=vercel) and local project linkage.
+# The build inlines VITE_ vars, so this must never be committed.
+.vercel
+
 # Environment — credentials live here, never in git. Use .env.example instead.
 .env
 .env.*
