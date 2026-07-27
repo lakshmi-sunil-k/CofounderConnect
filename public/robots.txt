@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Signed-in areas hold personal data and must never be indexed.
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /discover
+Disallow: /messages
+Disallow: /onboarding
+Disallow: /profile
+Disallow: /settings
+
+Sitemap: /sitemap.xml
